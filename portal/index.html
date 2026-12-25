@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050605">
+<meta name="robots" content="noindex,nofollow">
+<title>GameOnn!! Player Portal</title>
+<link rel="icon" href="../shared/img/gameonn.webp">
+<link rel="stylesheet" href="../shared/css/base.css">
+<link rel="stylesheet" href="portal.css">
+</head>
+<body>
+<div class="loader" id="loader" aria-hidden="true"><div class="lw"><img src="../shared/img/gameonn.webp" alt=""></div><div class="bar"><i></i></div><div class="p1"></div><div class="p2"></div></div>
+
+<!-- LOGIN -->
+<main class="view hex" id="v-login" hidden>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="floor" aria-hidden="true"></div>
+  <div class="login-wrap">
+    <img class="login-logo" src="../shared/img/gameonn.webp" alt="GameOnn!! REMATCH">
+    <span class="eyebrow">Player portal · Edition 02</span>
+    <h1 class="fold login-title">Enter the arena</h1>
+    <form class="login-card" id="loginForm" novalidate autocomplete="off">
+      <p class="mute" style="font-size:.92rem">Enter the pass ID and access code printed on your GameOnn access pass.</p>
+      <div class="fld" id="f-id"><label for="pid">Pass ID</label><input id="pid" name="pid" placeholder="e.g. GOF-01" autocapitalize="characters" autocomplete="off" spellcheck="false" required></div>
+      <div class="fld" id="f-code"><label for="pcode">Access code</label><input id="pcode" name="pcode" placeholder="8 character code" autocapitalize="characters" autocomplete="off" spellcheck="false" required></div>
+      <button class="btn btn-lime btn-block" id="loginBtn" type="submit">Log in →</button>
+      <p class="form-status" id="loginMsg" role="alert"></p>
+      <p class="mute demo-hint" id="demoHint" hidden></p>
+    </form>
+    <p class="mute login-help">Lost your pass? Contact <span id="helpNames"></span>.</p>
+  </div>
+</main>
+
+<!-- HOME -->
+<main class="view" id="v-home" hidden>
+  <header class="topbar"><div class="wrap tb-in">
+    <img src="../shared/img/alumnate.webp" alt="Alumnate" class="tb-logo">
+    <div class="tb-r"><span class="chip lime" id="devChip">This device is remembered</span><button class="btn btn-ghost btn-sm" id="logoutBtn">Log out</button></div>
+  </div></header>
+
+  <section class="hero-card hex">
+    <div class="glow g1"></div><div class="glow g2"></div>
+    <div class="wrap hc-in">
+      <span class="eyebrow pink" id="hSport">Football</span>
+      <h1 class="fold entry-name" id="hName">Team name</h1>
+      <div class="hc-chips" id="hChips"></div>
+      <div class="members" id="members"></div>
+      <div class="next" id="nextCard"></div>
+    </div>
+  </section>
+
+  <section class="wrap opts-sec">
+    <span class="eyebrow">Your matchday toolkit</span>
+    <div class="opts">
+      <button class="opt lime rise" data-open="pass"><span class="o-top"><span>01 · Gate access</span><span id="oPassMeta"></span></span><span class="o-name">Entry<br>Pass</span><span class="o-bot"><span class="o-desc">One QR per player. Works once at the gate.</span><span class="o-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><svg class="o-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-qr"/></svg></button>
+      <button class="opt pink rise" data-open="updates" style="--d:80"><span class="o-top"><span>02 · Live</span><span id="oLive"></span></span><span class="o-name">Tournament<br>Updates</span><span class="o-bot"><span class="o-desc">Results, points table and stats as they happen.</span><span class="o-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><svg class="o-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-bars"/></svg></button>
+      <button class="opt lime rise" data-open="rules" style="--d:160"><span class="o-top"><span>03 · Read &amp; comply</span><span></span></span><span class="o-name">Rule<br>set</span><span class="o-bot"><span class="o-desc">The rules for your sport, in one place.</span><span class="o-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><svg class="o-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-whistle"/></svg></button>
+      <button class="opt pink rise" data-open="roadmap" style="--d:240"><span class="o-top"><span>04 · Your journey</span><span></span></span><span class="o-name">Road<br>map</span><span class="o-bot"><span class="o-desc">When you play, who you face, and the path to the final.</span><span class="o-go"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span><svg class="o-art" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-route"/></svg></button>
+    </div>
+  </section>
+
+  <section class="wrap info-sec">
+    <div class="info rise"><span class="eyebrow">Venue &amp; dates</span><p class="info-big" id="evDates"></p><p class="mute" id="evVenue"></p></div>
+    <div class="info rise" style="--d:80"><span class="eyebrow pink">At the gate</span><p id="evGate"></p></div>
+    <div class="info rise" style="--d:160"><span class="eyebrow">Need help?</span><div id="evContacts"></div></div>
+  </section>
+  <footer class="foot"><div class="wrap foot-in"><img src="../shared/img/alumnate.webp" alt="Alumnate"><span>© 2026 Alumnate. All rights reserved.</span><span class="pink">Learn · Lead · Connect</span></div></footer>
+</main>
+
+<!-- ARENA -->
+<div class="arena fb" id="arena" role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="flash"></div>
+  <svg class="pitch fbp" viewBox="0 0 1050 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect class="ln" pathLength="1" x="40" y="40" width="970" height="600"/><line class="ln" pathLength="1" x1="525" y1="40" x2="525" y2="640"/>
+    <circle class="ln pkl" pathLength="1" cx="525" cy="340" r="91.5"/><circle class="zone" cx="525" cy="340" r="5" fill="#F95BB4"/>
+    <rect class="ln" pathLength="1" x="40" y="138" width="165" height="404"/><rect class="ln" pathLength="1" x="40" y="248" width="55" height="184"/>
+    <path class="ln pkl" pathLength="1" d="M205 266.9 A91.5 91.5 0 0 1 205 413.1"/><circle class="zone" cx="150" cy="340" r="4" fill="#BEF566"/>
+    <rect class="ln" pathLength="1" x="845" y="138" width="165" height="404"/><rect class="ln" pathLength="1" x="955" y="248" width="55" height="184"/>
+    <path class="ln pkl" pathLength="1" d="M845 266.9 A91.5 91.5 0 0 0 845 413.1"/><circle class="zone" cx="900" cy="340" r="4" fill="#BEF566"/>
+    <rect class="ln pkl" pathLength="1" x="18" y="303" width="22" height="74"/><rect class="ln pkl" pathLength="1" x="1010" y="303" width="22" height="74"/>
+    <path class="ln" pathLength="1" d="M40 52 A12 12 0 0 0 52 40"/><path class="ln" pathLength="1" d="M998 40 A12 12 0 0 0 1010 52"/><path class="ln" pathLength="1" d="M52 640 A12 12 0 0 0 40 628"/><path class="ln" pathLength="1" d="M1010 628 A12 12 0 0 0 998 640"/>
+  </svg>
+  <svg class="pitch pkp" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect class="zone" x="360" y="40" width="280" height="400" fill="#F95BB4" fill-opacity=".1"/>
+    <rect class="ln" pathLength="1" x="60" y="40" width="880" height="400"/><line class="ln" pathLength="1" x1="360" y1="40" x2="360" y2="440"/><line class="ln" pathLength="1" x1="640" y1="40" x2="640" y2="440"/>
+    <line class="ln" pathLength="1" x1="60" y1="240" x2="360" y2="240"/><line class="ln" pathLength="1" x1="640" y1="240" x2="940" y2="240"/>
+    <line class="ln pkl" pathLength="1" x1="500" y1="22" x2="500" y2="458" style="stroke-width:6"/><circle class="zone" cx="500" cy="22" r="7" fill="#F95BB4"/><circle class="zone" cx="500" cy="458" r="7" fill="#F95BB4"/>
+  </svg>
+  <span class="arena-tag" id="aTag"></span>
+  <button class="arena-close" id="aClose" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="scroller" id="aScroll"><div class="panel">
+    <div class="a-head"><span class="eyebrow" id="aEye"></span><h2 class="fold a-title" id="aTitle"></h2><div class="seg" id="aSports" hidden></div></div>
+    <div id="aBody"></div>
+  </div></div>
+</div>
+
+<!-- TERMS -->
+<div class="modal" id="terms" role="dialog" aria-modal="true" aria-labelledby="tT"><div class="scrim"></div><div class="box terms-box">
+  <span class="eyebrow pink">Before you enter</span><h3 id="tT" style="margin-top:10px">Terms &amp; conditions</h3>
+  <p class="mute" style="margin-top:8px">Read these three points. You need to agree to enter the portal.</p>
+  <ol class="terms-list">
+    <li><b>Injury &amp; risk.</b> Any injury, accident, loss or damage that happens at or because of the event is not the responsibility of Alumnate. It is the sole responsibility of the player.</li>
+    <li><b>Conduct.</b> In case of nuisance or bad behaviour, Alumnate has all the rights to expel the team or the player from the event.</li>
+    <li><b>No refunds.</b> No money already deposited will be refunded in any manner.</li>
+  </ol>
+  <label class="agree"><input type="checkbox" id="agree"><span>I have read and I agree to these terms and conditions.</span></label>
+  <p class="form-status" id="tMsg"></p>
+  <div class="acts"><button class="btn btn-ghost" id="tNo">Cancel</button><button class="btn btn-lime" id="tYes">Agree &amp; enter portal →</button></div>
+</div></div>
+
+<!-- QR BIG -->
+<div class="modal" id="qrBig" role="dialog" aria-modal="true" aria-label="Entry pass QR code"><div class="scrim" data-mclose></div><div class="box qrbig-box">
+  <button class="x" data-mclose aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <span class="eyebrow">Show this at the gate</span><h3 id="qbName" style="margin:10px 0 4px"></h3><p class="mute" id="qbSub"></p>
+  <div class="qr-frame" id="qbQr"></div><p class="mute" style="font-size:.84rem;text-align:center">Turn your screen brightness up. This QR works once.</p>
+</div></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <g id="i-qr" fill="none" stroke="currentColor" stroke-width="5"><rect x="10" y="10" width="30" height="30" rx="4"/><rect x="60" y="10" width="30" height="30" rx="4"/><rect x="10" y="60" width="30" height="30" rx="4"/><path d="M60 60h12v12H60zM78 60h12v30H78M60 78h12v12"/></g>
+  <g id="i-bars" fill="none" stroke="currentColor" stroke-width="6"><path d="M12 88V50M38 88V24M64 88V62M90 88V36" stroke-linecap="round"/></g>
+  <g id="i-whistle" fill="none" stroke="currentColor" stroke-width="5"><circle cx="34" cy="62" r="24"/><path d="M58 50h34v14H52M34 62v.1"/></g>
+  <g id="i-route" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="20" cy="82" r="8"/><circle cx="80" cy="18" r="8"/><path d="M26 76C60 64 20 46 50 40S72 28 74 24" stroke-dasharray="2 9"/></g>
+</defs></svg>
+
+<script src="../shared/vendor/qrcode.js"></script>
+<script src="../shared/js/config.js"></script>
+<script src="../shared/js/engine.js"></script>
+<script src="../shared/js/store.js"></script>
+<script src="../shared/js/ui.js"></script>
+<script src="portal.js"></script>
+</body>
+</html>

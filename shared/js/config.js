@@ -6,7 +6,12 @@ window.GOP_CONFIG = {
         Leave as null to run in DEMO MODE: data lives only in the current browser,
         which is perfect for trying everything out. Players on other phones will
         NOT see anything until Firebase is connected. */
-  firebase: null,
+  firebase: {
+    apiKey: "AIzaSyADV3PcZ7ischcveBP0ItRRAi6UFhDkjkc",
+    authDomain: "gameonn-portal.firebaseapp.com",
+    projectId: "gameonn-portal",
+    appId: "1:290703282783:web:b3bcc8c32a872df2f141ea"
+  },
   /* Example:
   firebase: { apiKey: "AIza...", authDomain: "yourproject.firebaseapp.com", projectId: "yourproject", appId: "1:123:web:abc" },
   */

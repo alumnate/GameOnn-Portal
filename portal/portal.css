@@ -130,7 +130,7 @@
 .ru p{line-height:1.5;color:#e1e4d8}
 .cards3{display:grid;gap:12px}@media(min-width:760px){.cards3{grid-template-columns:repeat(3,1fr)}}
 .yc{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:18px;background:var(--panel);border:1px solid rgba(236,239,228,.08)}
-.yc i{flex:none;width:34px;height:46px;border-radius:5px;background:var(--amber);box-shadow:0 6px 20px -6px rgba(255,212,59,.5);transform:rotate(-6deg)}.yc h4{font-size:1.4rem;margin-bottom:4px}.yc p{color:#c3c8b9;font-size:.92rem}
+.yc i{flex:none;width:34px;height:46px;border-radius:5px;background:var(--amber);box-shadow:0 6px 20px -6px rgba(255,212,59,.5);transform:rotate(-6deg)}.yc i.bc{background:#55a8ff;box-shadow:0 6px 20px -6px rgba(85,168,255,.5)}.yc h4{font-size:1.4rem;margin-bottom:4px}.yc p{color:#c3c8b9;font-size:.92rem}
 .fineprint{margin-top:22px;font-family:var(--f-mono);font-size:.72rem;color:var(--mute);letter-spacing:.04em}
 
 /* roadmap journey */
